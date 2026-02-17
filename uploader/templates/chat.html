@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container">
+
+    <div class="glass-card mx-auto">
+
+        <h4 class="text-center mb-3">Chat about: {{ file.file_name }}</h4>
+
+        <!-- MESSAGES -->
+        <div style="max-height:400px; overflow-y:auto; margin-bottom:15px; padding:5px;">
+
+            {% for m in messages %}
+
+            {% if m.sender_email == file.sender_email %}
+            <!-- Sender message (RIGHT) -->
+            <div style="text-align:right;">
+                <div class="mb-2 p-2"
+                    style="display:inline-block; background:#44bd32; border-radius:10px; max-width:75%;">
+                    <b>You (Sender)</b>
+                    <small class="text-light d-block">{{ m.timestamp|date:"H:i" }}</small>
+                    {{ m.message }}
+                </div>
+            </div>
+
+            {% else %}
+            <!-- Receiver message (LEFT) -->
+            <div style="text-align:left;">
+                <div class="mb-2 p-2"
+                    style="display:inline-block; background:#2f3640; border-radius:10px; max-width:75%;">
+                    <b>{{ m.sender }}</b>
+                    <small class="text-muted d-block">{{ m.timestamp|date:"H:i" }}</small>
+                    {{ m.message }}
+                </div>
+            </div>
+            {% endif %}
+
+            {% empty %}
+            <p class="text-muted text-center">No messages yet</p>
+            {% endfor %}
+
+        </div>
+
+        <!-- SEND MESSAGE -->
+        <form method="post" action="{% url 'send_message' file.unique_id %}">
+            {% csrf_token %}
+
+            <!-- Auto fill if logged in -->
+            <input type="text" name="name" class="form-control glass-input mb-2" placeholder="Your Name"
+                value="{{ request.user.username|default:'' }}" required>
+
+            <input type="email" name="email" class="form-control glass-input mb-2" placeholder="Your Email"
+                value="{{ request.user.email|default:'' }}" required>
+
+            <textarea name="message" class="form-control glass-input mb-2" placeholder="Type your message..." rows="3"
+                required></textarea>
+
+            <button class="btn btn-warning w-100">Send</button>
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

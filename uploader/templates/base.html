@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FileShare</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f5f7fb;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .navbar {
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .card {
+            border-radius: 12px;
+            border: none;
+        }
+
+        .table {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .btn {
+            border-radius: 8px;
+        }
+
+        .footer {
+            margin-top: 40px;
+            padding: 15px;
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* HERO BACKGROUND */
+        .hero {
+            padding: 120px 20px;
+            border-radius: 12px;
+            background: radial-gradient(circle at top left, #1e3c72, #0f2027);
+        }
+
+        /* BIG TITLE */
+        .hero-title {
+            font-size: 56px;
+            font-weight: 700;
+        }
+
+        /* SUBTITLE */
+        .hero-subtitle {
+            font-size: 18px;
+            color: #d1d5db;
+            margin-top: 15px;
+        }
+
+        /* GRADIENT TEXT */
+        .gradient-text {
+            background: linear-gradient(90deg, #fbbf24, #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* FEATURE CARDS */
+        .feature-card {
+            background: #111827;
+            padding: 25px;
+            border-radius: 12px;
+            color: #e5e7eb;
+            transition: 0.3s;
+            height: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: #1f2937;
+        }
+
+
+        /* GLASS NAVBAR */
+        .glass-navbar {
+            background: rgba(17, 25, 40, 0.55);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 12px;
+            margin: 15px auto;
+            width: 90%;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* NAV LINKS */
+        .navbar .nav-link {
+            color: #e5e7eb !important;
+            margin-right: 10px;
+            font-weight: 500;
+        }
+
+        .navbar .nav-link:hover {
+            color: #fbbf24 !important;
+        }
+
+        /* BODY TOP SPACE (for fixed navbar) */
+        body {
+            padding-top: 80px;
+        }
+
+
+
+        /* GLASS CARD */
+        .glass-card {
+            background: rgba(17, 25, 40, 0.65);
+            backdrop-filter: blur(14px);
+            border-radius: 14px;
+            padding: 25px;
+            max-width: 650px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 6px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* INPUT STYLE */
+        .glass-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: none;
+            color: #e5e7eb;
+        }
+
+        .glass-input::placeholder {
+            color: #9ca3af;
+        }
+
+        /* DROP ZONE */
+        .drop-zone {
+            border: 2px dashed rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .drop-zone input {
+            display: none;
+        }
+
+        .drop-zone:hover {
+            border-color: #fbbf24;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <!-- GLASS NAVBAR -->
+    <nav class="navbar navbar-expand-lg glass-navbar fixed-top">
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="/"> FileFlow</a>
+
+            <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="navMenu">
+
+                <ul class="navbar-nav ms-auto align-items-center">
+                    {% if user.is_authenticated %}
+
+                    <!-- Home -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'home' %}">Home</a>
+                    </li>
+
+                    <!-- all files -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'all_files' %}">Files</a>
+                    </li>
+
+                    <!-- Send Files -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'send_files' %}">Send Files</a>
+                    </li>
+
+                    <!-- Receive Files -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'receiver_files' %}">Receive Files</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-warning text-dark ms-2 px-3" href="{% url 'sender_chats' %}">
+                            💬 Chats
+                        </a>
+                    </li>
+
+
+                    <!-- Logout -->
+                    <li class="nav-item ms-2">
+                        <a class="btn btn-outline-light btn-sm" href="{% url 'logout' %}">Logout</a>
+                    </li>
+
+                    {% else %}
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'login' %}">Login</a>
+                    </li>
+
+                    <li class="nav-item ms-2">
+                        <a class="btn btn-warning btn-sm px-3" href="{% url 'register' %}">Register</a>
+                    </li>
+
+                    {% endif %}
+
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENT -->
+    <div class="container mt-4">
+        {% block content %}{% endblock %}
+    </div>
+
+    <div class="footer">
+        © 2026 FileShare • Secure File Sharing
+    </div>
+
+    <script>
+        function copyLink() {
+            var copyText = document.getElementById("linkBox");
+            copyText.select();
+            document.execCommand("copy");
+            alert("Link copied!");
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

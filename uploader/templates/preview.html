@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container">
+
+    <div class="glass-card mx-auto text-center">
+
+        <h3>{{ file.file_name }}</h3>
+        <p class="text-muted">
+            Sent by {{ file.sender_name }} ({{ file.sender_email }})
+        </p>
+
+        <!-- File Preview -->
+        <iframe src="{{ file.file.url }}" width="100%" height="500" style="border-radius:10px;"></iframe>
+
+        <br><br>
+
+        <!-- BUTTONS -->
+        <a href="/download/{{ file.unique_id }}/" class="btn btn-success me-2">
+            ⬇ Download
+        </a>
+
+        <a href="{% url 'chat' file.unique_id %}" class="btn btn-info">
+            💬 Chat with Sender
+        </a>
+
+
+        <button onclick="showContact()" class="btn btn-warning">
+            📧 Contact Sender
+        </button>
+
+    </div>
+
+    <!-- CONTACT FORM -->
+    <div id="contactBox" class="glass-card mx-auto mt-3" style="display:none; max-width:600px;">
+
+        <h5 class="mb-3 text-center">Contact Sender</h5>
+
+        <form method="post" action="{% url 'contact_sender' file.unique_id %}">
+            {% csrf_token %}
+
+            <input type="text" name="name" class="form-control glass-input mb-2" placeholder="Your Name" required>
+
+            <input type="email" name="email" class="form-control glass-input mb-2" placeholder="Your Email" required>
+
+            <textarea name="message" class="form-control glass-input mb-3" placeholder="Write your message..."
+                required></textarea>
+
+            <button class="btn btn-primary w-100">Send Message</button>
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+    function showContact() {
+        document.getElementById("contactBox").style.display = "block";
+    }
+</script>
+
+{% endblock %}

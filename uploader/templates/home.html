@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero text-center text-light">
+
+    <div class="container">
+
+        <h1 class="hero-title">
+            Share Files with <span class="gradient-text">Elegance</span>
+        </h1>
+
+        <p class="hero-subtitle">
+            Upload, share, and track your files beautifully.
+            Secure. Fast. Reliable.
+        </p>
+
+        <div class="mt-4">
+            <a href="{% url 'send_files' %}" class="btn btn-warning btn-lg me-3 px-4">⬆ Send Files</a>
+            <a href="{% url 'receiver_files' %}" class="btn btn-outline-light btn-lg px-4">⬇ Receive Files</a>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+<section class="container mt-5">
+
+    <div class="row g-4">
+
+        <div class="col-md-3">
+            <div class="feature-card">
+                <h5>Upload Instantly</h5>
+                <p>Drag & drop your files and generate a unique secure link.</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="feature-card">
+                <h5>Download Anywhere</h5>
+                <p>Access your shared files anytime from any device.</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="feature-card">
+                <h5>Secure Sharing</h5>
+                <p>Each file is protected with unique encrypted download links.</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="feature-card">
+                <h5>Fast & Reliable</h5>
+                <p>Lightning fast uploads with automatic expiry & cleanup.</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

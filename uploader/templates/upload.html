@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="col-md-6 mx-auto">
+    <div class="card shadow p-4 text-center">
+
+        <h4 class="mb-3">Upload File</h4>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="file" name="file" class="form-control mb-3" required>
+            <button class="btn btn-primary w-100">Upload & Generate Link</button>
+        </form>
+
+        {% if file_url %}
+        <div class="alert alert-success mt-3">
+            <strong>Upload Successful</strong><br>
+            {{ file_name }}
+
+            <input type="text" value="{{ file_url }}" id="linkBox" class="form-control mt-2" readonly>
+            <button onclick="copyLink()" class="btn btn-success btn-sm mt-2">Copy Link</button>
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+
+{% endblock %}
